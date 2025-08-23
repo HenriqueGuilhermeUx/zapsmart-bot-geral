@@ -24,12 +24,79 @@ cache = {}
 user_sessions = {}
 
 class ZapSmartGeral:
-    """ZapSmart Bot Geral - 9 Áreas Funcionais"""
+    """ZapSmart Bot Geral - 9 Áreas com Respostas Relevantes"""
     
     def __init__(self):
         self.headers = {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
         }
+        
+        # Dados para respostas relevantes
+        self.tarot_cartas = [
+            "🌟 O Mago - Representa poder pessoal e manifestação. Momento ideal para novos projetos!",
+            "💫 A Estrela - Esperança e renovação. Seus sonhos estão se aproximando da realidade.",
+            "🌙 A Lua - Intuição e mistério. Confie em seus instintos neste momento.",
+            "☀️ O Sol - Sucesso e alegria. Período de conquistas e realizações pessoais.",
+            "⚖️ A Justiça - Equilíbrio e decisões importantes. Seja justo em suas escolhas.",
+            "🎭 O Louco - Novos começos e aventuras. Hora de arriscar e seguir seu coração.",
+            "👑 O Imperador - Liderança e autoridade. Assuma o controle da sua vida.",
+            "🌸 A Imperatriz - Criatividade e abundância. Momento fértil para criar e prosperar."
+        ]
+        
+        self.signos_previsoes = {
+            "áries": "♈ Energia em alta! Semana favorável para liderança e novos projetos. Amor: conversas importantes.",
+            "touro": "♉ Estabilidade financeira em foco. Momento de consolidar conquistas. Saúde: cuide da alimentação.",
+            "gêmeos": "♊ Comunicação fluindo bem. Ótimo período para estudos e networking. Viagens curtas favorecidas.",
+            "câncer": "♋ Família em destaque. Momento de cuidar do lar e das emoções. Intuição aguçada.",
+            "leão": "♌ Criatividade em alta! Período de brilho pessoal e reconhecimento. Romance favorecido.",
+            "virgem": "♍ Organização e praticidade. Semana ideal para resolver pendências. Trabalho em foco.",
+            "libra": "♎ Relacionamentos em harmonia. Momento de parcerias e decisões equilibradas.",
+            "escorpião": "♏ Transformações profundas. Período de renovação e descobertas importantes.",
+            "sagitário": "♐ Aventura e expansão. Ótimo momento para viagens e novos conhecimentos.",
+            "capricórnio": "♑ Ambições realizáveis. Período de conquistas profissionais e reconhecimento.",
+            "aquário": "♒ Inovação e amizades. Momento de ideias revolucionárias e grupos.",
+            "peixes": "♓ Sensibilidade e espiritualidade. Período de conexão com o divino e arte."
+        }
+        
+        self.exercicios_bemestar = [
+            "🧘 Respiração 4-7-8: Inspire 4s, segure 7s, expire 8s. Repita 4 vezes para relaxar.",
+            "💪 Alongamento cervical: Incline a cabeça para cada lado, 30s cada. Alivia tensão.",
+            "🌊 Visualização: Imagine-se em uma praia calma por 5 minutos. Reduz ansiedade.",
+            "🤸 Rotação de ombros: 10 movimentos para frente e 10 para trás. Alivia estresse.",
+            "🧘‍♀️ Meditação 5-4-3-2-1: 5 coisas que vê, 4 que toca, 3 que ouve, 2 que cheira, 1 que saboreia."
+        ]
+        
+        self.receitas_saudaveis = [
+            "🥗 Salada Detox: Rúcula + tomate cereja + pepino + azeite + limão. Rica em antioxidantes!",
+            "🍳 Omelete Fitness: 2 ovos + espinafre + tomate + queijo cottage. Proteína completa!",
+            "🥤 Smoothie Verde: Couve + banana + maçã + água de coco. Energia natural!",
+            "🐟 Salmão Grelhado: Salmão + brócolis + batata doce. Ômega 3 e vitaminas!",
+            "🥙 Wrap Integral: Tortilha integral + frango + alface + cenoura + molho iogurte."
+        ]
+        
+        self.treinos_corrida = [
+            "🏃 Iniciante: 5min aquecimento + 20min corrida leve + 5min caminhada + alongamento",
+            "🏃‍♀️ Intermediário: 10min aquecimento + 30min ritmo moderado + 5min desaquecimento",
+            "⚡ Intervalado: 5min aquecimento + 8x(2min forte + 1min leve) + 5min volta à calma",
+            "🏃 Longo: 45-60min ritmo conversação. Desenvolve resistência aeróbica.",
+            "🏔️ Subida: 6x(1min subida forte + 2min descida leve). Fortalece pernas."
+        ]
+        
+        self.filmes_cinema = [
+            "🎬 Oppenheimer - Drama biográfico sobre o criador da bomba atômica. Nota: 9.0/10",
+            "🎭 Barbie - Comédia colorida sobre a boneca mais famosa do mundo. Nota: 8.5/10",
+            "🚗 Velozes e Furiosos 10 - Ação e adrenalina com carros. Nota: 7.8/10",
+            "🦸 Guardiões da Galáxia 3 - Aventura espacial da Marvel. Nota: 8.7/10",
+            "👑 A Pequena Sereia - Remake live-action do clássico Disney. Nota: 7.5/10"
+        ]
+        
+        self.games_lancamentos = [
+            "🎮 Baldur's Gate 3 - RPG épico com escolhas que importam. Nota: 9.5/10",
+            "🕷️ Spider-Man 2 - Aventura do Homem-Aranha exclusivo PS5. Nota: 9.0/10",
+            "🏎️ Forza Motorsport - Simulador de corrida realista. Nota: 8.5/10",
+            "🍄 Super Mario Wonder - Plataforma inovador do Nintendo Switch. Nota: 9.2/10",
+            "⚔️ Mortal Kombat 1 - Luta brutal com gráficos incríveis. Nota: 8.0/10"
+        ]
         
     def get_cached_data(self, key, timeout=300):
         """Recupera dados do cache"""
@@ -102,8 +169,8 @@ Escolha uma área de interesse:
 5️⃣ *Lesões* - Digite 'lesoes'
 6️⃣ *Equipamentos* - Digite 'equipamentos'
 
-🏃‍♂️ *Dica do Dia:*
-Hidrate-se 2h antes do treino!
+🏃‍♂️ *Treino do Dia:*
+Intervalado: 8x(2min forte + 1min leve)
 
 *Digite o comando ou 'menu' para voltar*"""
 
@@ -121,7 +188,7 @@ Hidrate-se 2h antes do treino!
 6️⃣ *Hidratação* - Digite 'hidratacao'
 
 🥗 *Receita do Dia:*
-Salada de quinoa com legumes!
+Salada Detox com rúcula e tomate cereja!
 
 *Digite o comando ou 'menu' para voltar*"""
 
@@ -252,78 +319,184 @@ iPhone 15: 20% OFF + frete grátis!
 *Digite o comando ou 'menu' para voltar*"""
 
     def processar_comando_especifico(self, comando):
-        """Processa comandos específicos das áreas"""
+        """Processa comandos específicos das áreas com respostas relevantes"""
         comando = comando.lower().strip()
         
-        # Corrida
-        if comando in ['treinos', 'treino']:
-            return """🏃 *TREINOS DE CORRIDA*
+        # Horóscopo - Respostas relevantes
+        if comando in ['tarot']:
+            carta = random.choice(self.tarot_cartas)
+            return f"""🔮 *TAROT - SUA CARTA DO DIA*
 
-📋 *PLANO SEMANAL INICIANTE:*
-• *Segunda:* 30min caminhada
-• *Quarta:* 20min corrida leve
-• *Sexta:* 25min intervalado
-• *Domingo:* 40min caminhada
+{carta}
 
-🎯 *DICAS:*
-• Aqueça sempre 5-10min
-• Hidrate-se durante o treino
-• Respeite os dias de descanso
+🎯 *INTERPRETAÇÃO:*
+Esta carta sugere que você está em um momento de transformação. Confie em sua intuição e mantenha-se aberto às oportunidades.
 
-*Para treinos personalizados, digite 'treino personalizado'*"""
+🌟 *CONSELHO:*
+Medite sobre esta mensagem e observe os sinais ao seu redor hoje.
 
-        elif comando == 'pace':
-            return """🏃 *CALCULADORA DE PACE*
+*Para nova tiragem, digite 'tarot' novamente*
+*Voltar: Digite 'menu'*"""
 
-📊 *PACES POPULARES:*
-• *5km em 25min:* 5:00/km
-• *5km em 30min:* 6:00/km
-• *10km em 50min:* 5:00/km
-• *10km em 60min:* 6:00/km
+        elif comando in ['mapa astral', 'mapa']:
+            return """🔮 *MAPA ASTRAL BÁSICO*
 
-🎯 *COMO CALCULAR:*
-Pace = Tempo Total ÷ Distância
+Para um mapa astral completo, preciso de:
+📅 *Data de nascimento*
+🕐 *Horário exato*
+📍 *Local de nascimento*
 
-*Exemplo:* 30min ÷ 5km = 6min/km
+🌟 *ELEMENTOS BÁSICOS:*
+• *Sol:* Sua essência e personalidade
+• *Lua:* Suas emoções e instintos
+• *Ascendente:* Como você se apresenta ao mundo
 
-*Para cálculo personalizado, digite 'calcular pace'*"""
+📱 *APPS RECOMENDADOS:*
+• Co-Star (gratuito)
+• TimePassages (completo)
+• Astro.com (profissional)
 
-        elif comando == 'maratona':
-            return """🏃 *PREPARAÇÃO PARA MARATONA*
+*Para previsão do seu signo, digite 'previsao'*
+*Voltar: Digite 'menu'*"""
 
-📅 *PLANO 16 SEMANAS:*
-• *Semanas 1-4:* Base aeróbica
-• *Semanas 5-8:* Aumento gradual
-• *Semanas 9-12:* Treinos intensos
-• *Semanas 13-16:* Polimento
+        elif comando in ['previsao', 'previsao diaria']:
+            return """🔮 *PREVISÃO DIÁRIA POR SIGNO*
 
-🎯 *DICAS ESSENCIAIS:*
-• Aumente 10% da distância por semana
-• Faça 1 longão por semana
-• Inclua treinos de velocidade
+Digite seu signo para ver a previsão:
 
-*Para plano personalizado, digite 'plano maratona'*"""
+♈ *Áries* - Digite 'aries'
+♉ *Touro* - Digite 'touro'  
+♊ *Gêmeos* - Digite 'gemeos'
+♋ *Câncer* - Digite 'cancer'
+♌ *Leão* - Digite 'leao'
+♍ *Virgem* - Digite 'virgem'
+♎ *Libra* - Digite 'libra'
+♏ *Escorpião* - Digite 'escorpiao'
+♐ *Sagitário* - Digite 'sagitario'
+♑ *Capricórnio* - Digite 'capricornio'
+♒ *Aquário* - Digite 'aquario'
+♓ *Peixes* - Digite 'peixes'
 
-        # Dieta
+*Voltar: Digite 'menu'*"""
+
+        elif comando in self.signos_previsoes:
+            return f"""🔮 *PREVISÃO PARA HOJE*
+
+{self.signos_previsoes[comando]}
+
+🌟 *NÚMEROS DA SORTE:* {random.randint(1,9)}, {random.randint(10,19)}, {random.randint(20,29)}
+🎨 *COR DO DIA:* {'Azul' if random.random() > 0.5 else 'Verde'}
+
+*Para tarot, digite 'tarot'*
+*Voltar: Digite 'menu'*"""
+
+        elif comando in ['numerologia']:
+            return """🔮 *NUMEROLOGIA BÁSICA*
+
+📱 *CALCULE SEU NÚMERO:*
+Some todos os dígitos da sua data de nascimento até chegar a um número de 1 a 9.
+
+*Exemplo:* 15/03/1990
+1+5+0+3+1+9+9+0 = 28
+2+8 = 10
+1+0 = 1
+
+🌟 *SIGNIFICADOS:*
+1️⃣ Liderança e independência
+2️⃣ Cooperação e diplomacia
+3️⃣ Criatividade e comunicação
+4️⃣ Estabilidade e organização
+5️⃣ Liberdade e aventura
+
+*Para cálculo personalizado, digite 'calcular numerologia'*
+*Voltar: Digite 'menu'*"""
+
+        # Saúde Mental - Respostas relevantes
+        elif comando in ['exercicios', 'exercicio']:
+            exercicio = random.choice(self.exercicios_bemestar)
+            return f"""🧘 *EXERCÍCIO DE BEM-ESTAR*
+
+{exercicio}
+
+💡 *BENEFÍCIOS:*
+• Reduz ansiedade e estresse
+• Melhora foco e concentração
+• Promove relaxamento muscular
+
+⏰ *QUANDO FAZER:*
+• Ao acordar (energizar)
+• Antes de dormir (relaxar)
+• Em momentos de tensão
+
+*Para novo exercício, digite 'exercicios'*
+*Voltar: Digite 'menu'*"""
+
+        elif comando in ['meditacao', 'meditar']:
+            return """🧘 *MEDITAÇÃO GUIADA - 5 MINUTOS*
+
+🌟 *TÉCNICA 5-4-3-2-1:*
+• *5 coisas* que você VÊ ao seu redor
+• *4 coisas* que você pode TOCAR
+• *3 coisas* que você OUVE
+• *2 coisas* que você CHEIRA
+• *1 coisa* que você SABOREIA
+
+⏰ *RESPIRAÇÃO 4-7-8:*
+1. Inspire pelo nariz por 4 segundos
+2. Segure a respiração por 7 segundos
+3. Expire pela boca por 8 segundos
+4. Repita 4 vezes
+
+🎵 *APPS RECOMENDADOS:*
+• Headspace • Calm • Insight Timer
+
+*Para exercícios, digite 'exercicios'*
+*Voltar: Digite 'menu'*"""
+
+        elif comando in ['motivacao', 'motivacional']:
+            frases = [
+                "🌟 'O sucesso é a soma de pequenos esforços repetidos dia após dia.' - Robert Collier",
+                "💪 'Você é mais forte do que imagina e mais capaz do que acredita.' - Autor desconhecido",
+                "🚀 'Cada novo dia é uma oportunidade de recomeçar.' - Paulo Coelho",
+                "⭐ 'Acredite em si mesmo e tudo será possível.' - Walt Disney",
+                "🎯 'O único limite é aquele que você coloca em sua mente.' - Napoleon Hill",
+                "🌈 'Depois da tempestade, sempre vem o arco-íris.' - Provérbio",
+                "🔥 'Seja a mudança que você quer ver no mundo.' - Gandhi"
+            ]
+            frase = random.choice(frases)
+            return f"""💪 *MOTIVAÇÃO DIÁRIA*
+
+{frase}
+
+🎯 *REFLEXÃO:*
+Dedique alguns minutos para pensar em como esta frase se aplica à sua vida hoje.
+
+🌟 *AÇÃO:*
+Escolha uma pequena ação que você pode fazer agora para se aproximar dos seus objetivos.
+
+*Para nova motivação, digite 'motivacao'*
+*Voltar: Digite 'menu'*"""
+
+        # Dieta - Respostas relevantes
         elif comando in ['receitas', 'receita']:
-            return """🥗 *RECEITAS SAUDÁVEIS*
+            receita = random.choice(self.receitas_saudaveis)
+            return f"""🥗 *RECEITA SAUDÁVEL*
 
-🍳 *CAFÉ DA MANHÃ:*
-• Omelete de espinafre (2 ovos + espinafre)
-• Aveia com frutas vermelhas
-• Smoothie verde (couve + banana + água)
+{receita}
 
-🥙 *ALMOÇO:*
-• Salada de quinoa com legumes
-• Frango grelhado com batata doce
-• Peixe assado com brócolis
+👨‍🍳 *MODO DE PREPARO:*
+1. Lave bem todos os ingredientes
+2. Corte em pedaços uniformes
+3. Tempere com sal, azeite e limão
+4. Misture delicadamente
+5. Sirva imediatamente
 
-🥗 *JANTAR:*
-• Sopa de legumes
-• Salada com proteína
-• Omelete de vegetais
+⏰ *TEMPO:* 10 minutos
+👥 *PORÇÕES:* 2 pessoas
+🔥 *CALORIAS:* ~250 kcal
 
-*Para receita específica, digite o nome do prato*"""
+*Para nova receita, digite 'receitas'*
+*Voltar: Digite 'menu'*"""
 
         elif comando == 'imc':
             return """🥗 *CALCULADORA IMC*
@@ -341,238 +514,152 @@ IMC = Peso (kg) ÷ Altura² (m)
 
 *Exemplo:* 70kg ÷ 1,70² = 24,2 (Normal)
 
-*Para cálculo personalizado, digite 'calcular imc'*"""
+💡 *DICA:*
+O IMC é uma referência. Consulte sempre um nutricionista!
 
-        # Saúde Mental
-        elif comando in ['meditacao', 'meditar']:
-            return """🧘 *MEDITAÇÃO GUIADA*
+*Para cálculo personalizado, digite 'calcular imc'*
+*Voltar: Digite 'menu'*"""
 
-🌟 *TÉCNICA 5-4-3-2-1:*
-• *5 coisas* que você vê
-• *4 coisas* que você toca
-• *3 coisas* que você ouve
-• *2 coisas* que você cheira
-• *1 coisa* que você saboreia
+        # Corrida - Respostas relevantes
+        elif comando in ['treinos', 'treino']:
+            treino = random.choice(self.treinos_corrida)
+            return f"""🏃 *TREINO DE CORRIDA*
 
-⏰ *RESPIRAÇÃO 4-7-8:*
-• Inspire por 4 segundos
-• Segure por 7 segundos
-• Expire por 8 segundos
-• Repita 4 vezes
+{treino}
 
-*Para meditação guiada completa, digite 'meditacao completa'*"""
+🎯 *DICAS IMPORTANTES:*
+• Aqueça sempre antes de correr
+• Mantenha hidratação constante
+• Respeite os sinais do seu corpo
+• Use tênis adequado para corrida
 
-        elif comando in ['exercicios', 'exercicio']:
-            return """🧘 *EXERCÍCIOS DE BEM-ESTAR*
+📱 *APPS RECOMENDADOS:*
+• Nike Run Club (gratuito)
+• Strava (social)
+• Adidas Running (completo)
 
-💪 *ALONGAMENTO (5min):*
-• Pescoço: 30s cada lado
-• Ombros: 10 rotações
-• Braços: 30s cada
-• Pernas: 1min cada
+*Para novo treino, digite 'treinos'*
+*Voltar: Digite 'menu'*"""
 
-🧘 *RELAXAMENTO:*
-• Respiração profunda: 2min
-• Tensão e relaxamento muscular
-• Visualização positiva
+        elif comando == 'pace':
+            return """🏃 *CALCULADORA DE PACE*
 
-*Para rotina personalizada, digite 'exercicios personalizados'*"""
+📊 *PACES POPULARES:*
+• *5km em 25min:* 5:00/km (iniciante)
+• *5km em 22min:* 4:24/km (intermediário)
+• *5km em 20min:* 4:00/km (avançado)
+• *10km em 50min:* 5:00/km (iniciante)
+• *10km em 45min:* 4:30/km (intermediário)
+• *10km em 40min:* 4:00/km (avançado)
 
-        elif comando in ['motivacao', 'motivacional']:
-            frases = [
-                "🌟 'O sucesso é a soma de pequenos esforços repetidos dia após dia.'",
-                "💪 'Você é mais forte do que imagina e mais capaz do que acredita.'",
-                "🚀 'Cada novo dia é uma oportunidade de recomeçar.'",
-                "⭐ 'Acredite em si mesmo e tudo será possível.'",
-                "🎯 'O único limite é aquele que você coloca em sua mente.'"
-            ]
-            return random.choice(frases)
+🎯 *COMO CALCULAR:*
+Pace = Tempo Total ÷ Distância
 
-        # Games
+*Exemplo:* 30min ÷ 5km = 6min/km
+
+🏃‍♀️ *ZONAS DE TREINO:*
+• Leve: Conversação normal
+• Moderado: Respiração controlada
+• Forte: Respiração ofegante
+
+*Para treinos, digite 'treinos'*
+*Voltar: Digite 'menu'*"""
+
+        # Games - Respostas relevantes
         elif comando in ['lancamentos', 'lancamento']:
-            return """🎮 *LANÇAMENTOS DE GAMES*
+            game = random.choice(self.games_lancamentos)
+            return f"""🎮 *LANÇAMENTOS DE GAMES*
 
-🔥 *DESTA SEMANA:*
-• *Spider-Man 2* (PS5) - Ação/Aventura
-• *Super Mario Wonder* (Switch) - Plataforma
-• *Forza Motorsport* (Xbox/PC) - Corrida
+{game}
 
-📅 *PRÓXIMOS LANÇAMENTOS:*
-• *Call of Duty MW3* - Nov 2024
-• *GTA VI* - 2025
-• *The Elder Scrolls VI* - TBA
+🔥 *OUTROS LANÇAMENTOS:*
+• Alan Wake 2 - Terror psicológico
+• Cities Skylines 2 - Construção de cidades
+• Assassin's Creed Mirage - Ação/Aventura
 
-⭐ *MAIS AGUARDADOS:*
-• Cyberpunk 2077 DLC
-• Baldur's Gate 3 (Console)
+💰 *ONDE COMPRAR:*
+• Steam (PC)
+• PlayStation Store (PS5)
+• Xbox Game Pass (Xbox/PC)
+• Nintendo eShop (Switch)
 
-*Para reviews detalhados, digite 'review' + nome do jogo*"""
+*Para reviews, digite 'reviews'*
+*Voltar: Digite 'menu'*"""
 
         elif comando in ['pc games', 'pc']:
             return """🎮 *PC GAMES*
 
 🔥 *MAIS JOGADOS (Steam):*
-• Counter-Strike 2
-• Dota 2
-• PUBG
-• Apex Legends
-• Baldur's Gate 3
+• Counter-Strike 2 - FPS competitivo
+• Dota 2 - MOBA estratégico
+• Baldur's Gate 3 - RPG épico
+• Apex Legends - Battle Royale
+• Cyberpunk 2077 - RPG futurista
 
 💻 *REQUISITOS POPULARES:*
-• *Mínimo:* GTX 1060, 8GB RAM
-• *Recomendado:* RTX 3070, 16GB RAM
-• *Ultra:* RTX 4080, 32GB RAM
+• *Mínimo:* GTX 1060, 8GB RAM, i5-8400
+• *Recomendado:* RTX 3070, 16GB RAM, i7-10700
+• *Ultra:* RTX 4080, 32GB RAM, i9-12900K
 
 🎯 *PROMOÇÕES:*
 • Steam Sale: até 90% OFF
 • Epic Games: jogos grátis semanais
+• Game Pass PC: biblioteca ilimitada
 
-*Para requisitos específicos, digite 'requisitos' + nome do jogo*"""
+*Para requisitos específicos, digite 'requisitos'*
+*Voltar: Digite 'menu'*"""
 
-        # Filmes
+        # Filmes - Respostas relevantes
         elif comando == 'cinema':
-            return """🎬 *FILMES EM CARTAZ*
+            filme = random.choice(self.filmes_cinema)
+            return f"""🎬 *FILMES EM CARTAZ*
 
-🔥 *LANÇAMENTOS:*
-• *Oppenheimer* - Drama/Biografia (9.0/10)
-• *Barbie* - Comédia/Fantasia (8.5/10)
-• *Missão Impossível 7* - Ação (8.8/10)
-• *Indiana Jones 5* - Aventura (7.5/10)
+{filme}
 
-🎭 *GÊNEROS EM ALTA:*
-• Ação e Aventura
-• Comédia Romântica
-• Terror/Suspense
-• Animação
+🎭 *OUTROS EM CARTAZ:*
+• Transformers: O Despertar das Feras
+• Elementos (Pixar)
+• John Wick 4: Baba Yaga
+• Scream 6
 
-*Para horários e ingressos, digite 'ingressos' + nome do filme*"""
+🎫 *ONDE ASSISTIR:*
+• Cinemark • Cinépolis • UCI
+• Ingresso.com • Fandango
+
+💰 *PROMOÇÕES:*
+• Terça-feira: meia entrada
+• Matinê: preços reduzidos
+• Cartão fidelidade: descontos
+
+*Para streaming, digite 'netflix'*
+*Voltar: Digite 'menu'*"""
 
         elif comando == 'netflix':
             return """🎬 *NETFLIX - NOVIDADES*
 
 🔥 *SÉRIES EM ALTA:*
-• *Wednesday* - Terror/Comédia
-• *Stranger Things 5* - Ficção Científica
-• *The Crown* - Drama Histórico
-• *Bridgerton* - Romance/Drama
+• Wednesday - Terror/Comédia (Jenna Ortega)
+• Stranger Things 4 - Ficção Científica
+• The Crown - Drama Histórico
+• Bridgerton - Romance/Drama
+• La Casa de Papel - Crime/Drama
 
 🎬 *FILMES POPULARES:*
-• *Extraction 3* - Ação
-• *Glass Onion* - Mistério
-• *Red Notice* - Comédia/Ação
+• Extraction 2 - Ação (Chris Hemsworth)
+• Glass Onion - Mistério (Daniel Craig)
+• Red Notice - Comédia/Ação
+• Enola Holmes 2 - Aventura
 
-*Para recomendações personalizadas, digite 'recomendar netflix'*"""
+🌟 *RECOMENDAÇÃO:*
+Baseado no seu histórico, experimente "Dark" - série alemã de ficção científica!
 
-        # Educação
-        elif comando == 'enem':
-            return """🎓 *ENEM 2024*
+*Para outras plataformas, digite 'prime' ou 'disney'*
+*Voltar: Digite 'menu'*"""
 
-📅 *DATAS IMPORTANTES:*
-• *Inscrições:* Maio 2024
-• *Provas:* Novembro 2024
-• *Resultado:* Janeiro 2025
-
-📚 *ÁREAS DE CONHECIMENTO:*
-• Linguagens e Códigos
-• Ciências Humanas
-• Ciências da Natureza
-• Matemática
-• Redação
-
-🎯 *DICAS DE ESTUDO:*
-• Faça simulados semanais
-• Treine redação regularmente
-• Revise atualidades
-
-*Para cronograma de estudos, digite 'cronograma enem'*"""
-
-        elif comando in ['vestibulares', 'vestibular']:
-            return """🎓 *VESTIBULARES 2024*
-
-🏛️ *PRINCIPAIS UNIVERSIDADES:*
-• *USP* - Fuvest (Nov/Dez)
-• *UNICAMP* - Comvest (Out/Nov)
-• *UNESP* - Vunesp (Nov)
-• *UERJ* - Uerj (Set/Out)
-
-📋 *CALENDÁRIO:*
-• Inscrições: Ago-Set
-• Provas: Out-Dez
-• Resultados: Jan-Fev
-
-*Para edital específico, digite o nome da universidade*"""
-
-        # Viagens
-        elif comando in ['passagens', 'passagem']:
-            return """✈️ *PASSAGENS AÉREAS*
-
-🔥 *OFERTAS DA SEMANA:*
-• *São Paulo → Rio:* R$ 180
-• *São Paulo → Salvador:* R$ 220
-• *São Paulo → Fortaleza:* R$ 280
-• *São Paulo → Recife:* R$ 250
-
-🎯 *DICAS PARA ECONOMIZAR:*
-• Compre com antecedência
-• Seja flexível com datas
-• Use milhas e pontos
-• Compare preços
-
-*Para busca personalizada, digite 'buscar passagem'*"""
-
-        elif comando in ['hoteis', 'hotel']:
-            return """🏨 *HOTÉIS E HOSPEDAGEM*
-
-🔥 *OFERTAS:*
-• *Rio de Janeiro:* R$ 120/noite
-• *Salvador:* R$ 80/noite
-• *Florianópolis:* R$ 150/noite
-• *Gramado:* R$ 200/noite
-
-⭐ *TIPOS DE HOSPEDAGEM:*
-• Hotéis de luxo
-• Pousadas charmosas
-• Hostels econômicos
-• Airbnb
-
-*Para reservas, digite 'reservar hotel'*"""
-
-        # Promoções
-        elif comando in ['cupons', 'cupom']:
-            return """🛍️ *CUPONS DE DESCONTO*
-
-🔥 *ATIVOS HOJE:*
-• *Amazon:* SAVE20 (20% OFF)
-• *Magazine Luiza:* MAGALU15 (15% OFF)
-• *Americanas:* AMER10 (10% OFF)
-• *Submarino:* SUB25 (25% OFF)
-
-💳 *CASHBACK:*
-• Méliuz: até 15%
-• Picpay: até 10%
-• Ame Digital: até 12%
-
-*Para cupons específicos, digite a loja desejada*"""
-
-        elif comando == 'cashback':
-            return """💰 *CASHBACK E RECOMPENSAS*
-
-🏆 *MELHORES APPS:*
-• *Méliuz:* até 15% cashback
-• *Picpay:* até 10% + cartão
-• *Ame Digital:* até 12%
-• *Rappi:* até 8%
-
-💳 *CARTÕES CASHBACK:*
-• Nubank: 1% sem anuidade
-• Inter: até 2%
-• C6 Bank: até 1,5%
-
-*Para ativar cashback, digite 'ativar cashback'*"""
-
+        # Comandos gerais que não foram implementados especificamente
         else:
             # Se não reconhecer o comando, usar IA
-            prompt = f"Responda de forma útil e concisa sobre: {comando}. Mantenha a resposta em até 200 caracteres e seja prático."
+            prompt = f"Responda de forma útil e prática sobre: {comando}. Seja conciso e informativo, máximo 200 caracteres."
             return self.call_openai(prompt)
 
     def processar_mensagem(self, mensagem, user_id):
@@ -584,7 +671,7 @@ IMC = Peso (kg) ÷ Altura² (m)
             comando = re.sub(r'[^\w\s]', '', mensagem.lower())
             
             # Menu principal
-            if comando in ['menu', 'inicio', 'oi', 'olá', 'ola']:
+            if comando in ['menu', 'inicio', 'oi', 'olá', 'ola', 'start']:
                 return self.get_menu_principal()
             
             # Menus das áreas
@@ -622,14 +709,14 @@ zapsmart = ZapSmartGeral()
 def home():
     """Página inicial"""
     return jsonify({
-        "service": "ZapSmart Bot Geral",
-        "version": "1.0.0",
+        "service": "ZapSmart Bot Geral CORRIGIDO",
+        "version": "1.1.0",
         "status": "running",
         "areas": 9,
         "features": [
             "9 Áreas Funcionais",
-            "OpenAI Integration", 
-            "Simple & Stable",
+            "Respostas Relevantes", 
+            "OpenAI Integration",
             "WhatsApp Ready",
             "Web Chat"
         ],
@@ -642,6 +729,13 @@ def home():
             "Futebol (ZapSmart Futebol)", 
             "Apostas (ZapSmart Apostas)"
         ],
+        "melhorias": [
+            "Tarot com cartas específicas",
+            "Mapa astral com orientações",
+            "Exercícios de bem-estar detalhados",
+            "Receitas com modo de preparo",
+            "Treinos de corrida específicos"
+        ],
         "timestamp": datetime.now().isoformat()
     })
 
@@ -649,11 +743,19 @@ def home():
 def whatsapp_webhook():
     """Webhook do WhatsApp via Twilio"""
     try:
+        # Log da requisição completa
+        logger.info(f"Webhook recebido - Headers: {dict(request.headers)}")
+        logger.info(f"Webhook recebido - Form data: {dict(request.form)}")
+        
         # Dados da mensagem
         from_number = request.form.get('From', '')
         message_body = request.form.get('Body', '')
         
         logger.info(f"Mensagem recebida de {from_number}: {message_body}")
+        
+        if not message_body:
+            logger.warning("Mensagem vazia recebida")
+            return "OK", 200
         
         # Processar mensagem
         response_text = zapsmart.processar_mensagem(message_body, from_number)
@@ -671,6 +773,8 @@ def whatsapp_webhook():
     except Exception as e:
         logger.error(f"Erro no webhook WhatsApp: {e}")
         
+        # Resposta de erro em TwiML
+        from twilio.twiml.messaging import MessagingResponse
         twiml_response = MessagingResponse()
         twiml_response.message("Desculpe, ocorreu um erro. Digite 'menu' para tentar novamente.")
         
@@ -715,13 +819,30 @@ def whatsapp_status():
         "status": "ready",
         "webhook": "active",
         "areas": 9,
-        "version": "1.0.0",
-        "features": ["WhatsApp", "Web Chat", "OpenAI"],
+        "version": "1.1.0",
+        "features": ["WhatsApp", "Web Chat", "OpenAI", "Respostas Relevantes"],
         "cache_size": len(cache),
+        "melhorias": [
+            "Tarot funcional",
+            "Mapa astral orientativo", 
+            "Exercícios específicos",
+            "Receitas detalhadas"
+        ],
+        "timestamp": datetime.now().isoformat()
+    })
+
+@app.route('/test')
+def test():
+    """Endpoint de teste"""
+    return jsonify({
+        "message": "ZapSmart Bot Geral funcionando!",
+        "test_commands": [
+            "tarot", "mapa astral", "exercicios", 
+            "receitas", "treinos", "lancamentos"
+        ],
         "timestamp": datetime.now().isoformat()
     })
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))
     app.run(host='0.0.0.0', port=port, debug=False)
-
